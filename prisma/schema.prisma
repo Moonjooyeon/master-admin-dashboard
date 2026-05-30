@@ -1,0 +1,29 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 1단: 리소스 및 공통 데이터 DB 관리 테이블
+model ResourceDb {
+  id            String   @id @default(cuid())
+  dbType        String
+  resourceType  String
+  valueOrStatus String
+  updateStatus  String
+  createdAt     DateTime @default(now())
+}
+
+// 4단: 운영 사이트 (채널) 관리 테이블
+model Site {
+  id        String   @id @default(cuid())
+  name      String
+  domain    String
+  status    String
+  createdAt DateTime @default(now())
+}
